@@ -1,6 +1,14 @@
 from datetime import datetime
+import requests 
 def get_current_time() :
     return datetime.now().strftime("%d/%m/%Y, %H:%M:%S")
+
+def get_city_weather(city) :
+    url = f"https://wttr.in/{city}"
+    response = requests.get(url, timeout=10)
+    return response.text
+
+
 
 
 TOOLS = [
@@ -24,11 +32,30 @@ TOOLS = [
                 }
             } 
         }
+    }, 
+    {
+        # Tool - 2
+        "type": "function",
+        "function": {
+            "name": "get_city_weather",
+            "description": "Returns current weather of city. And always reply with in 30 words",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "city": {
+                        "type": "string",
+                        "description": "Name of the city"
+                    }
+                },
+                "required": ["city"]
+            }
+        }
     }
 ]
 
 
 # To use the function in future this mapping is required
 FUNCTION_NAME_TO_FUNCTION_MAP = {
-    "get_current_time": get_current_time
+    "get_current_time": get_current_time,
+    "get_city_weather": get_city_weather
 }

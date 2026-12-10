@@ -57,7 +57,8 @@ while True :
         # 2nd call to LLM API
         response = client.chat.completions.create(
             model=os.getenv("MODEL"),
-            messages=chatHistory
+            messages=chatHistory,
+            tools=TOOLS
         )
 
         msg = response.choices[0].message
@@ -67,7 +68,7 @@ while True :
         "content": msg.content
     })
 
-    print("Assistant : ", msg.content)
+    # print("Assistant : ", msg.content)
 
 
 

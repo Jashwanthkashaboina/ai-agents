@@ -1,1 +1,13 @@
 .env
+__pycache__/
+*.py[cod]
+
+
+
+#  * → Matches any filename.
+#  .pyc → Compiled Python bytecode files.
+#  .pyo → Optimized Python bytecode files (legacy).
+#  .pyd → Python extension module files (Windows).
+# What does [cod] mean?
+
+# Square brackets match any one character from the given set.

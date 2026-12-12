@@ -8,6 +8,9 @@ def get_city_weather(city) :
     response = requests.get(url, timeout=10)
     return response.text
 
+def get_city_name():
+    return "Bangalore"
+
 
 
 
@@ -50,12 +53,26 @@ TOOLS = [
                 "required": ["city"]
             }
         }
-    }
+    },
+    {
+        # Tool - 3
+        "type": "function",
+        "function": {
+            "name": "get_city_name",
+            "description": "Use this when user enters my_city or where do I live this kind of!",
+            "paramerters":{
+                "type": "object",
+                "properties": {},
+                
+            },
+        }
+    },
 ]
 
 
 # To use the function in future this mapping is required
 FUNCTION_NAME_TO_FUNCTION_MAP = {
     "get_current_time": get_current_time,
-    "get_city_weather": get_city_weather
+    "get_city_weather": get_city_weather,
+    "get_city_name": get_city_name
 }
